@@ -4,6 +4,7 @@
 !PLANS.md
 !docs/
 !docs/**
+.DS_Store
 
 configs/remote.env
 configs/remote/*.env

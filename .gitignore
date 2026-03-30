@@ -1,0 +1,9 @@
+*
+!.gitignore
+!AGENTS.md
+!PLANS.md
+!docs/
+!docs/**
+
+configs/remote.env
+configs/remote/*.env

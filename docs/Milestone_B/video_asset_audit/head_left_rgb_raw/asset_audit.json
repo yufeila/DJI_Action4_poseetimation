@@ -1,0 +1,235 @@
+{
+  "video_path": "data/head_left_rgb_raw.mp4",
+  "target_object_name": "DJI Action 4",
+  "analysis_method": {
+    "metadata_tool": "ffprobe",
+    "frame_sampling": [
+      {
+        "type": "coarse",
+        "rule": "fps=1/8",
+        "output_dir": "docs/video_asset_audit/head_left_rgb_raw/keyframes"
+      },
+      {
+        "type": "focus",
+        "rule": "first 20s, fps=1/2",
+        "output_dir": "docs/video_asset_audit/head_left_rgb_raw/keyframes_focus"
+      }
+    ],
+    "review_basis": [
+      "contact_sheet.jpg",
+      "focus_contact_sheet.jpg",
+      "manual review of selected high-value frames"
+    ],
+    "notes": [
+      "This audit is based on extracted key frames and manual multimodal inspection inside Codex.",
+      "No dedicated external video-understanding service was invoked in this run."
+    ]
+  },
+  "video_metadata": {
+    "codec": "h264",
+    "width": 3248,
+    "height": 2464,
+    "frame_rate": 29.97,
+    "duration_seconds": 95.095095,
+    "size_bytes": 290381862
+  },
+  "target_object_summary": {
+    "object_count_in_video": 2,
+    "mounting_context": "Two DJI Action 4 cameras are mounted on the operator's left and right wrists together with straps, mounts, and at least one visible cable.",
+    "overall_appearance": [
+      "The devices appear as compact black action cameras with rear display surfaces visible in early frames.",
+      "The visible body finish is predominantly dark matte to semi-gloss black.",
+      "A red circular lens-region accent is partially visible on at least one device in the opening frames.",
+      "The wrist-mounted configuration introduces extra non-camera geometry, including straps, connectors, and support parts."
+    ],
+    "instance_specific_markers": [
+      "A white printed label reading 'DJI-004' is clearly visible on the top edge of the right-wrist camera in focus_0001.",
+      "Large square fiducial / QR-like markers are clearly visible on the rear-facing surfaces of both devices in focus_0001."
+    ],
+    "material_and_reflectance": [
+      "Screen / glass regions show visible reflections and highlight roll-off.",
+      "Body shell regions appear darker and less reflective than the screen surfaces."
+    ]
+  },
+  "view_coverage": {
+    "rear_screen_face": {
+      "coverage": "clear",
+      "confidence": "high",
+      "evidence_frames": [
+        "keyframes_focus/focus_0001.jpg"
+      ],
+      "notes": "Both devices expose the rear-screen side in the opening frames."
+    },
+    "front_lens_face": {
+      "coverage": "partial",
+      "confidence": "medium",
+      "evidence_frames": [
+        "keyframes_focus/focus_0001.jpg"
+      ],
+      "notes": "Lens area is only partially visible below or around the display-facing side."
+    },
+    "top_edge": {
+      "coverage": "partial",
+      "confidence": "medium",
+      "evidence_frames": [
+        "keyframes_focus/focus_0001.jpg",
+        "keyframes_focus/focus_0002.jpg"
+      ],
+      "notes": "Top-edge label 'DJI-004' is visible on the right device; full top geometry is not fully exposed."
+    },
+    "left_side_and_right_side": {
+      "coverage": "partial",
+      "confidence": "low_to_medium",
+      "evidence_frames": [
+        "keyframes_focus/focus_0001.jpg",
+        "keyframes_focus/focus_0002.jpg",
+        "keyframes_focus/focus_0009.jpg"
+      ],
+      "notes": "Some side surfaces become visible during hand movement, but they are oblique and often partially blocked by the wrist rig."
+    },
+    "bottom_face": {
+      "coverage": "poor",
+      "confidence": "high",
+      "evidence_frames": [],
+      "notes": "No stable, clean bottom-face view was observed in the reviewed key frames."
+    },
+    "full_back_or_opposite_hidden_face": {
+      "coverage": "poor",
+      "confidence": "high",
+      "evidence_frames": [],
+      "notes": "The face opposite to the dominant visible display side is not cleanly revealed across the video."
+    },
+    "overall_judgement": "The video provides useful evidence for front/rear display-side appearance and some top/side cues, but does not provide reliable full 360-degree clean coverage."
+  },
+  "occlusion_summary": {
+    "major_occluders": [
+      "hands",
+      "wrist straps",
+      "mount connectors",
+      "visible cable",
+      "self-occlusion from the wrist-mounted rig"
+    ],
+    "pattern": [
+      "The opening seconds provide the clearest device exposure.",
+      "Most of the remaining video shows the devices near the wrists while the operator manipulates clothing, causing frequent partial occlusion.",
+      "The rig hardware is visually close to the camera body and can contaminate pure geometry reconstruction."
+    ],
+    "severity": "moderate_to_high",
+    "impact_on_reconstruction": [
+      "pure photogrammetry may merge strap / mount geometry with the camera body",
+      "clean side and bottom surfaces are difficult to isolate",
+      "fine geometry around the lens and edge transitions may be unstable if reconstructed automatically"
+    ]
+  },
+  "surface_detail_inventory": {
+    "clearly_visible": [
+      {
+        "detail": "DJI-004 top-edge label",
+        "confidence": "high",
+        "evidence_frames": [
+          "keyframes_focus/focus_0001.jpg"
+        ]
+      },
+      {
+        "detail": "square fiducial / QR-like markers on both devices",
+        "confidence": "high",
+        "evidence_frames": [
+          "keyframes_focus/focus_0001.jpg"
+        ]
+      },
+      {
+        "detail": "overall dark body color and brighter reflective screen region",
+        "confidence": "high",
+        "evidence_frames": [
+          "keyframes_focus/focus_0001.jpg"
+        ]
+      }
+    ],
+    "partially_visible": [
+      {
+        "detail": "lens-region red accent / front-lens ring",
+        "confidence": "medium",
+        "evidence_frames": [
+          "keyframes_focus/focus_0001.jpg",
+          "keyframes_focus/focus_0002.jpg"
+        ]
+      },
+      {
+        "detail": "side surfaces and edge transitions",
+        "confidence": "low_to_medium",
+        "evidence_frames": [
+          "keyframes_focus/focus_0001.jpg",
+          "keyframes_focus/focus_0009.jpg"
+        ]
+      }
+    ],
+    "not_reliably_recoverable_from_this_video_alone": [
+      "clean bottom-face appearance",
+      "full opposite-side geometry without rig interference",
+      "complete high-confidence texture coverage for all camera faces",
+      "reflection-consistent material estimation for all sides"
+    ]
+  },
+  "key_frame_recommendations": {
+    "primary_frames": [
+      {
+        "path": "docs/video_asset_audit/head_left_rgb_raw/keyframes_focus/focus_0001.jpg",
+        "approx_time_sec": 2,
+        "use": "best bilateral overview; both devices visible; fiducials and DJI-004 label visible"
+      },
+      {
+        "path": "docs/video_asset_audit/head_left_rgb_raw/keyframes_focus/focus_0002.jpg",
+        "approx_time_sec": 4,
+        "use": "opening side-view frame; useful for mount relation, side surfaces, and partial lens-face cues"
+      },
+      {
+        "path": "docs/video_asset_audit/head_left_rgb_raw/keyframes_focus/focus_0009.jpg",
+        "approx_time_sec": 18,
+        "use": "late-stage task frame showing partial side / rig relationship and persistent occlusion pattern"
+      }
+    ],
+    "supporting_assets": [
+      "docs/video_asset_audit/head_left_rgb_raw/analysis/contact_sheet.jpg",
+      "docs/video_asset_audit/head_left_rgb_raw/analysis/focus_contact_sheet.jpg"
+    ]
+  },
+  "route_recommendation": {
+    "primary_route": {
+      "name": "high-quality base mesh + manual remodeling and texture refinement",
+      "reason": [
+        "instance-specific markers such as DJI-004 and square fiducials are clearly visible and should be preserved faithfully",
+        "view coverage is incomplete and heavily contaminated by straps, mounts, and cables",
+        "pure automatic reconstruction is unlikely to produce a clean BOP-ready mesh with reliable instance-level details"
+      ]
+    },
+    "backup_route": {
+      "name": "key-frame photogrammetry / COLMAP + Blender cleanup",
+      "reason": [
+        "the opening frames contain usable geometry cues",
+        "a photogrammetry pass can still provide coarse proportions and camera-to-rig spatial cues",
+        "however its output should be treated as a geometry draft, not the final asset"
+      ]
+    },
+    "auxiliary_route": {
+      "name": "NeRF / Gaussian as appearance-only reference",
+      "reason": [
+        "the video contains strong color and reflectance cues on visible faces",
+        "neural reconstruction may be helpful for appearance reference but should not replace manual asset cleanup"
+      ]
+    }
+  },
+  "risk_summary": {
+    "high_priority_risks": [
+      "clean 360-degree geometry cannot be recovered from this single video alone with high confidence",
+      "mounts, straps, and cables may be mistaken as camera geometry by automatic methods",
+      "bottom and hidden-side appearance is under-observed",
+      "reflection-heavy regions may be unstable in automatic geometry recovery"
+    ],
+    "recommended_mitigations": [
+      "use this video primarily as appearance evidence and marker reference",
+      "start from a trusted base mesh or commercial-grade model when possible",
+      "if geometry fidelity is critical, acquire supplementary capture with isolated object views",
+      "treat QR-like markers, DJI-004 label, and visible stickers as manual texture reconstruction tasks"
+    ]
+  }
+}
